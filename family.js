@@ -227,7 +227,7 @@
     $("#soFar").replaceChildren(...sorted.map((n, i) => tagEl(n, i, { small: true })));
     show("open");
     say(names.length
-      ? `Ho ho ho! The show hasn't started yet. ${names.length} ${names.length === 1 ? "dancer has" : "dancers have"} signed up so far. Come back once the whole class is in!`
+      ? `Ho ho ho! The show hasn't started yet. ${names.length} ${names.length === 1 ? "dancer has" : "dancers have"} signed up so far. Come back once everyone's in!`
       : "Ho ho ho! The show hasn't started yet. Come back soon!");
     return;
   }
@@ -333,8 +333,8 @@
     paintTaken();
     show("pick");
     say(names.some((n) => taken[n])
-      ? "Ho ho ho! Welcome to the Secret Santa recital! Find your ticket. Crossed-out tickets have already drawn. New phone? You can still tap yours."
-      : "Ho ho ho! Welcome to the Secret Santa recital! Find your ticket and give it a tap.");
+      ? "Ho ho ho! Welcome to Shakthi's Secret Santa recital! Find your ticket. Crossed-out tickets have already drawn. New phone? You can still tap yours."
+      : "Ho ho ho! Welcome to Shakthi's Secret Santa recital! Find your ticket and give it a tap.");
     refreshMarks();
     clearInterval(marksTimer);
     marksTimer = setInterval(() => { if (!$("#pick").classList.contains("hidden")) refreshMarks(); }, 20000);
@@ -432,7 +432,7 @@
   async function draw(opts = {}) {
     if (busy) return;
     const token = fam.drawn.draws[me];
-    if (!token) { say("Hmm, your name isn't on my list this year. Ask your teacher!"); return; }
+    if (!token) { say("Hmm, your name isn't on my list this year. Ask Shakthi!"); return; }
     busy = true;
     if (!lock && !allowTaken && confirmedTaken !== me) {
       // The list may be a few seconds old: check again that nobody drew as this person.

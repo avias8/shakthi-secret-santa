@@ -1,8 +1,8 @@
-# Dance Class Secret Santa: Christmas 2026
+# Shakthi's Secret Santa: Christmas 2026
 
 Live at https://www.avivarma.ca/dance-secret-santa/
 
-A dance-themed copy of the family Secret Santa (https://www.avivarma.ca/secret-santa/), with its own names list and draw.
+Shakthi's Secret Santa for her dance students: a dance-themed copy of the family Secret Santa (https://www.avivarma.ca/secret-santa/), with its own names list and draw.
 
 ## For the dancers
 

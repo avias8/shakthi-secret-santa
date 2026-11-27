@@ -15,7 +15,7 @@
   <main class="wrap wide">
     <div class="row between" style="align-items:flex-start">
       <div>
-        <div class="eyebrow">Dance class organiser · Christmas 2026</div>
+        <div class="eyebrow">Shakthi's Secret Santa · organiser · Christmas 2026</div>
         <h1 class="title" style="font-size:clamp(2rem,7vw,2.6rem)">Who's dancing?</h1>
       </div>
       <span class="sync hidden" id="sync" aria-live="polite"></span>
@@ -92,7 +92,7 @@
         <div class="invite-qr" id="qr" aria-label="QR code for the dancers page"></div>
         <div class="invite-body">
           <h2>Invite the dancers</h2>
-          <p class="muted small">Send this link to the class group chat, or let people scan the code off your screen. They tap their name and draw. Nothing to sign up for.</p>
+          <p class="muted small">Send this link to the group chat, or let people scan the code off your screen. They tap their name and draw. Nothing to sign up for.</p>
           <p class="invite-url" id="familyUrl"></p>
           <div class="row">
             <button class="btn primary small" id="share" type="button">Share link</button>
@@ -153,7 +153,7 @@
   <script>
   (function () {
     const S = Santa, $ = S.$, gh = S.gh;
-    const blankDoc = () => ({ v: 2, id: "", title: "Dance Class Secret Santa", budget: "", date: "2026-12-25", note: "", noPairs: true, people: [], drawn: null, updated: null });
+    const blankDoc = () => ({ v: 2, id: "", title: "Shakthi's Secret Santa", budget: "", date: "2026-12-25", note: "", noPairs: true, people: [], drawn: null, updated: null });
     const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
     const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -300,7 +300,7 @@
     function saveDetails() {
       clearTimeout(detailTimer);
       detailTimer = setTimeout(() => commit((d) => {
-        d.title = S.norm($("#title").value) || "Dance Class Secret Santa";
+        d.title = S.norm($("#title").value) || "Shakthi's Secret Santa";
         d.budget = S.norm($("#budget").value);
         d.date = $("#date").value;
         d.note = $("#note").value.trim();
@@ -331,7 +331,7 @@
 
     // ---- invite
     const familyUrl = new URL("../", location.href).href;
-    const inviteText = "🎅 Ho ho ho! Our dance class Secret Santa is ready! Tap your ticket and see who you're dancing for:";
+    const inviteText = "🎅 Ho ho ho! Shakthi's Secret Santa is ready! Tap your ticket and see who you're the Secret Santa for:";
     $("#familyUrl").textContent = familyUrl.replace(/^https?:\/\//, "");
     try {
       const qr = qrcode(0, "M"); qr.addData(familyUrl); qr.make();
@@ -343,7 +343,7 @@
       setTimeout(() => (e.target.textContent = "Copy link"), 1600);
     });
     $("#share").addEventListener("click", () => {
-      if (navigator.share) navigator.share({ title: "Dance Class Secret Santa", text: inviteText, url: familyUrl }).catch(() => {});
+      if (navigator.share) navigator.share({ title: "Shakthi's Secret Santa", text: inviteText, url: familyUrl }).catch(() => {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(inviteText + " " + familyUrl), "_blank", "noopener");
     });
 
