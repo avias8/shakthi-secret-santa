@@ -56,7 +56,7 @@ service cloud.firestore {
     });
     if (!r.ok) {
       const m = await detail(r);
-      if (/ADMIN_ONLY_OPERATION|OPERATION_NOT_ALLOWED/.test(m)) throw fail("anon-off", "Anonymous sign-in isn't turned on in Firebase (Authentication → Sign-in method → Anonymous).");
+      if (/ADMIN_ONLY_OPERATION|OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(m)) throw fail("anon-off", "Anonymous sign-in isn't turned on in Firebase (Authentication → Sign-in method → Anonymous).");
       if (/API.?KEY|INVALID_ARGUMENT/i.test(m)) throw fail("bad-key", "Firebase didn't accept the Web API key.");
       throw fail("signin", "Couldn't sign in to Firebase" + (m ? ": " + m : "."));
     }

@@ -1,0 +1,16 @@
+{
+  "v": 2,
+  "id": "",
+  "title": "Dance Class Secret Santa",
+  "budget": "",
+  "date": "2026-12-25",
+  "note": "",
+  "noPairs": true,
+  "people": [],
+  "drawn": null,
+  "updated": "2026-11-27T16:44:47.044Z",
+  "wishlist": {
+    "projectId": "dance-secret-santa-2026",
+    "apiKey": "AIzaSyCh602TYbijGYOhq1XsRMav4Clx0Za7SXg"
+  }
+}
