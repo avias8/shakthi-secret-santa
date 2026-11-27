@@ -1,6 +1,6 @@
 # Shakthi's Secret Santa: Christmas 2026
 
-Live at https://www.avivarma.ca/dance-secret-santa/
+Live at https://www.avivarma.ca/shakthi-secret-santa/
 
 Shakthi's Secret Santa for her dance students: a dance-themed copy of the family Secret Santa (https://www.avivarma.ca/secret-santa/), with its own names list and draw.
 
@@ -15,7 +15,7 @@ Drawn tickets are crossed out on everyone's phone. Tapping one asks "Are you sur
 A live list: every dancer you add or remove saves straight to the site.
 
 **One-time setup on your device:** a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with
-*Repository access → `dance-secret-santa`* and *Permissions → Contents → Read and write*. If you already have the family
+*Repository access → `shakthi-secret-santa`* and *Permissions → Contents → Read and write*. If you already have the family
 Secret Santa token, you can edit it and add this repository instead of making a new one.
 
 Then add the dancers, set the budget, date and note under **Details**, share the link or QR code from **Invite the dancers**,

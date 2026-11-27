@@ -24,10 +24,10 @@
     <!-- Connect (once per device) -->
     <section class="card hidden" id="connect">
       <h2>Connect to the site</h2>
-      <p class="muted">So the names save straight to the dancers page, this page needs a GitHub access token that can edit only the <code>dance-secret-santa</code> repository. You do this once on this device.</p>
+      <p class="muted">So the names save straight to the dancers page, this page needs a GitHub access token that can edit only the <code>shakthi-secret-santa</code> repository. You do this once on this device.</p>
       <ol class="steps-list">
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a> on GitHub.</li>
-        <li>Name it “Dance Secret Santa”. Under <b>Repository access</b> pick <b>Only select repositories</b> → <code>dance-secret-santa</code> (or add it to your existing Secret Santa token).</li>
+        <li>Name it “Shakthi’s Secret Santa”. Under <b>Repository access</b> pick <b>Only select repositories</b> → <code>shakthi-secret-santa</code> (or add it to your existing Secret Santa token).</li>
         <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
         <li>Generate the token, copy it, and paste it here.</li>
       </ol>
@@ -120,7 +120,7 @@
         <h2>Wishlists</h2>
         <p class="muted small">Once dancers draw, they can write a wishlist on their own phone, and their Secret Santa sees it on the ticket. Wishlists are kept in your own free Firebase project.</p>
         <div class="grid2">
-          <div class="field"><label for="fbProject">Firebase project ID</label><input type="text" id="fbProject" placeholder="dance-secret-santa-1a2b3" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label for="fbProject">Firebase project ID</label><input type="text" id="fbProject" placeholder="your-project-id" autocomplete="off" spellcheck="false"></div>
           <div class="field"><label for="fbKey">Web API key</label><input type="text" id="fbKey" placeholder="AIzaSy…" autocomplete="off" spellcheck="false"></div>
         </div>
         <div class="row">

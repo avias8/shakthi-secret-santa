@@ -175,7 +175,7 @@
 
   // ---------- GitHub: the live family.json in the repo ----------
   // Used by the organiser page only. Every change is a small commit to family.json.
-  const REPO = "avias8/dance-secret-santa", FILE = "family.json", BRANCH = "main";
+  const REPO = "avias8/shakthi-secret-santa", FILE = "family.json", BRANCH = "main";
   const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
   const TOKEN_KEY = "santa-gh-token";
   const utf8ToB64 = (s) => { const b = new TextEncoder().encode(s); let bin = ""; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); };
