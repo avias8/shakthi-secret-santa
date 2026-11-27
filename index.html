@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dance Class Secret Santa</title>
+  <meta name="description" content="Christmas 2026: find your ticket and see who you're the Secret Santa for.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a0830">
+  <meta property="og:title" content="💃 Dance Class Secret Santa 2026">
+  <meta property="og:description" content="Tap your ticket and see who you're dancing for!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700&family=Monoton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="family.css">
+</head>
+<body>
+  <div class="beam b1" aria-hidden="true"></div>
+  <div class="beam b2" aria-hidden="true"></div>
+  <div class="notes" id="notes" aria-hidden="true"></div>
+  <div class="curtain left" aria-hidden="true"></div>
+  <div class="curtain right" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <button class="sound" id="sound" type="button" aria-label="Sound on">🔔</button>
+
+  <main class="wrap">
+    <div class="discoball" aria-hidden="true"><div class="ball"></div><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
+    <div class="eyebrow">Christmas 2026</div>
+    <h1 id="title">Secret Santa</h1>
+
+    <div class="santa-row">
+      <div class="santa" id="santa" role="img" aria-label="Santa, dancing"></div>
+      <div class="bubble" id="bubble" aria-hidden="true"></div>
+      <p class="sr" id="said" aria-live="polite"></p>
+    </div>
+
+    <!-- hat still open -->
+    <section id="open" class="hidden">
+      <div class="tags" id="soFar"></div>
+    </section>
+
+    <!-- pick your ticket -->
+    <section id="pick" class="hidden">
+      <div class="tags" id="tags"></div>
+      <p class="left-count" id="leftCount" aria-live="polite"></p>
+    </section>
+
+    <!-- the gift box -->
+    <section id="drawStep" class="hidden">
+      <div id="before">
+        <button class="sack" id="sack" type="button" aria-label="Shake Santa's gift box"></button>
+        <button class="btn gold" id="drawBtn" type="button">💃 Shake the gift box</button><br>
+        <button class="link" id="notMe" type="button">Not you?</button>
+      </div>
+
+      <div class="bigtag hidden" id="bigtag">
+        <div class="bigtag-body">
+          <div class="ticket-head">Secret Santa Recital · Christmas 2026</div>
+          <svg class="holly-corner" viewBox="0 0 54 30" aria-hidden="true"></svg>
+          <div class="line"><span class="lbl">From</span><span class="val" id="from"></span></div>
+          <div class="line"><span class="lbl">To</span><span class="val" id="to" aria-live="polite"></span></div>
+        </div>
+        <div class="seal" id="seal" aria-hidden="true">★<br>ADMIT<br>ONE</div>
+      </div>
+
+      <div id="after" class="hidden">
+        <div class="facts" id="facts"></div>
+        <p class="note" id="note"></p>
+        <button class="btn" id="done" type="button">Hide my ticket</button>
+      </div>
+      <p class="lock-note hidden" id="lockNote"></p>
+    </section>
+
+    <p class="foot">Every dancer is in the gift box exactly once · <a href="admin/">Organiser</a></p>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="family.js"></script>
+</body>
+</html>
