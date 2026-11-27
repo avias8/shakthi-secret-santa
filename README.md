@@ -8,7 +8,7 @@ A dance-themed copy of the family Secret Santa (https://www.avivarma.ca/secret-s
 
 Open the page, tap your ticket, and shake Santa's gift box. Santa (in a tutu) talks you through it.
 Once you draw, that phone is locked to you: it always reopens on your own ticket, and other tickets can't be picked on it.
-Drawn tickets are crossed out on everyone's phone. The 🔔 button turns the music off.
+Drawn tickets are crossed out on everyone's phone. Tapping one asks "Are you sure? You won't be able to select a different name after." for a dancer on a new phone; confirming shows their existing ticket and locks that phone to them. The 🔔 button turns the music off.
 
 ## For the organiser: `/admin/`
 
