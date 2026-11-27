@@ -217,5 +217,5 @@
     }
   };
 
-  window.Santa = { norm, same, shuffle, makeDraw, verify, scramble, unscramble, unlockCode, marks, $, el, store, formatDate, snow, gh };
+  window.Santa = { norm, same, shuffle, makeDraw, verify, scramble, unscramble, unlockCode, sha256hex, marks, $, el, store, formatDate, snow, gh };
 })();

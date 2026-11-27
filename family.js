@@ -380,6 +380,55 @@
     $("#note").classList.toggle("hidden", !fam.note);
   }
 
+  // ---- Wishlists (Firebase): read your recipient's, write your own. Only on a phone locked to you.
+  const wishCfg = fam.wishlist;
+  const wishOn = !!(S.wish && S.wish.ok(wishCfg));
+  let wishTimer = null, wishSaved = "";
+  async function loadTheirs(recipient) {
+    const box = $("#theirWish");
+    try {
+      const w = await S.wish.read(wishCfg, fam.id, recipient);
+      box.classList.toggle("empty", !w.items.trim());
+      box.textContent = w.items.trim() || `${recipient} hasn't written a wishlist yet. Check back later!`;
+    } catch (_) { if (!box.textContent) { box.classList.add("empty"); box.textContent = "Couldn't load the wishlist right now."; } }
+  }
+  async function showWishlists(recipient) {
+    if (!wishOn || !lock || lock !== me) return;
+    $("#wishBox").classList.remove("hidden");
+    $("#theirTitle").textContent = `🎁 ${recipient}'s wishlist`;
+    loadTheirs(recipient);
+    clearInterval(wishTimer);
+    wishTimer = setInterval(() => { if (!$("#wishBox").offsetParent) return; loadTheirs(recipient); }, 30000);
+    const mine = $("#myWish"), status = $("#wishStatus");
+    if (mine.dataset.loadedFor !== me) {
+      mine.value = ""; status.textContent = "Loading…"; mine.disabled = true;
+      try {
+        const w = await S.wish.read(wishCfg, fam.id, me);
+        mine.value = wishSaved = w.items;
+        mine.dataset.loadedFor = me;
+        mine.disabled = w.exists && !w.mine;
+        status.textContent = w.exists && !w.mine ? "This wishlist was started on another phone, so it can only be changed there." : (w.items ? "Saved ✓" : "");
+      } catch (_) { mine.disabled = false; status.textContent = "Couldn't load your wishlist right now."; }
+    }
+  }
+  $("#myWish").addEventListener("input", () => {
+    $("#wishStatus").textContent = $("#myWish").value === wishSaved ? "Saved ✓" : `Not saved yet · ${$("#myWish").value.length}/${S.wish ? S.wish.MAX : 600}`;
+  });
+  $("#saveWish").addEventListener("click", async () => {
+    const btn = $("#saveWish"), status = $("#wishStatus"), text = $("#myWish").value.trim();
+    btn.disabled = true; status.textContent = "Saving…";
+    try {
+      await S.wish.write(wishCfg, fam.id, me, text);
+      wishSaved = $("#myWish").value = text;
+      status.textContent = "Saved ✓ Your Secret Santa can see it.";
+      Sound.ding();
+    } catch (e) {
+      status.textContent = e.message || "Couldn't save. Try again.";
+      if (e.code === "owned") $("#myWish").disabled = true;
+    }
+    btn.disabled = false;
+  });
+
   async function draw(opts = {}) {
     if (busy) return;
     const token = fam.drawn.draws[me];
@@ -436,12 +485,13 @@
     await wait(again ? 500 : 900);
     $("#seal").classList.add("on");
     showFacts();
+    showWishlists(recipient);
     $("#after").classList.remove("hidden");
     if (!again) {
       confetti(tag);
       Sound.jingle();
       const s = $("#santa"); s.classList.remove("jolly"); void s.offsetWidth; s.classList.add("jolly");
-      say(`Ho ho ho! ${me}, you're ${recipient}'s Secret Santa! Shh… keep it under your tutu.`);
+      say(`Ho ho ho! ${me}, you're ${recipient}'s Secret Santa! Shh… keep it under your tutu.${wishOn ? " Peek at their wishlist below!" : ""}`);
     } else if (opts.quiet) {
       say(`Welcome back, ${me}! Here's your ticket. Shh… it's still our secret.`);
     } else {

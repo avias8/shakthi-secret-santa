@@ -291,3 +291,23 @@ h1 {
 .confirm-actions .btn.gold { animation: none; }
 .btn.ghost { color: var(--tag-ink, var(--ink)); border-color: rgba(0, 0, 0, .22); background: transparent; }
 .btn.ghost:hover { background: rgba(0, 0, 0, .05); }
+
+/* Wishlists */
+.wish { display: grid; gap: 12px; margin: 4px auto 22px; max-width: 440px; text-align: left; }
+.wish-card { background: var(--cream); color: var(--ink); border-radius: 16px; padding: 14px 16px; box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
+.wish-card.theirs { border-top: 5px solid var(--gold); }
+.wish-card.mine { border-top: 5px solid var(--pink); }
+.wish-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+.wish-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: 1.45rem; line-height: 1.25; color: var(--pink-deep); }
+.wish-text.empty { font-family: "Inter", system-ui, sans-serif; font-weight: 400; font-size: .95rem; font-style: italic; color: var(--muted); }
+.wish-hint { margin: 0 0 8px; font-size: .85rem; color: var(--muted); }
+.wish-card textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff; resize: vertical; min-height: 96px;
+  border: 1.5px solid rgba(209, 43, 126, .3); border-radius: 12px; padding: 10px 12px;
+}
+.wish-card textarea:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+.wish-card textarea:disabled { background: #f1e8ee; color: var(--muted); }
+.wish-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.wish-status { font-size: .82rem; color: var(--muted); }
+.btn.save { min-height: 42px; padding: 8px 22px; background: var(--pink); border-color: var(--pink); color: #fff; flex: none; }
+.btn.save:hover { background: var(--pink-deep); }

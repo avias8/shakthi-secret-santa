@@ -70,6 +70,23 @@
       <div id="after" class="hidden">
         <div class="facts" id="facts"></div>
         <p class="note" id="note"></p>
+
+        <section class="wish hidden" id="wishBox" aria-label="Wishlists">
+          <div class="wish-card theirs">
+            <h3 id="theirTitle">🎁 Their wishlist</h3>
+            <p class="wish-text" id="theirWish" aria-live="polite"></p>
+          </div>
+          <div class="wish-card mine">
+            <h3>✏️ Your wishlist</h3>
+            <p class="wish-hint">Your Secret Santa sees this. Add sizes, favourite colours, or things to avoid!</p>
+            <textarea id="myWish" rows="4" maxlength="600" placeholder="e.g. dance socks (size M), hair scrunchies, a water bottle…" aria-label="Your wishlist"></textarea>
+            <div class="wish-row">
+              <span class="wish-status" id="wishStatus" aria-live="polite"></span>
+              <button class="btn save" id="saveWish" type="button">Save</button>
+            </div>
+          </div>
+        </section>
+
         <button class="btn" id="done" type="button">Hide my ticket</button>
       </div>
       <p class="lock-note hidden" id="lockNote"></p>
@@ -79,6 +96,7 @@
   </main>
 
   <script src="app.js"></script>
+  <script src="wishlist.js"></script>
   <script src="family.js"></script>
 </body>
 </html>

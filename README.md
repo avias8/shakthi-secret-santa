@@ -38,3 +38,17 @@ someone could still peek using a different phone.
 | `family.json` | The live list and draw (created by the organiser page) |
 | `app.js` | Draw, check, scrambling, GitHub save, shared marks |
 | `style.css` | Organiser page styles |
+
+## Wishlists (Firebase)
+
+After drawing, each dancer can write a wishlist on their own phone (up to 600 characters), and their Secret Santa sees it
+under the revealed ticket (it refreshes every 30 seconds).
+
+- Stored in the organiser's own free Firebase project (Firestore), used through Firebase's web API (`wishlist.js`, no SDK).
+- Each phone signs in anonymously; the first phone to save a dancer's wishlist owns it, and the security rules
+  (`Santa.wish.RULES`, shown with a Copy button on the organiser page) only let that phone change it. A dancer who
+  later uses a new phone can read but not edit it there.
+- Wishlists are stored under a hash of the draw id and the dancer's name, so names aren't stored, and the rules
+  forbid listing the collection.
+- Setup: organiser page → **Wishlists** → follow "How to set up Firebase", paste the project ID and Web API key,
+  then **Test connection**. The settings save into `family.json` (the Web API key is meant to be public).

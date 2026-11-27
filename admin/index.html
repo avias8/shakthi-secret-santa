@@ -115,12 +115,41 @@
         </div>
       </details>
 
+      <!-- Wishlists -->
+      <section class="card">
+        <h2>Wishlists</h2>
+        <p class="muted small">Once dancers draw, they can write a wishlist on their own phone, and their Secret Santa sees it on the ticket. Wishlists are kept in your own free Firebase project.</p>
+        <div class="grid2">
+          <div class="field"><label for="fbProject">Firebase project ID</label><input type="text" id="fbProject" placeholder="dance-secret-santa-1a2b3" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label for="fbKey">Web API key</label><input type="text" id="fbKey" placeholder="AIzaSy…" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="row">
+          <button class="btn small" id="fbTest" type="button">Test connection</button>
+          <span class="small" id="fbStatus" aria-live="polite"></span>
+        </div>
+        <details class="unlock" id="fbHelp">
+          <summary>How to set up Firebase (about 5 minutes, once)</summary>
+          <ol class="steps-list small">
+            <li>Open the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase console</a> and <b>Create a project</b> (Google Analytics can be off).</li>
+            <li><b>Build → Authentication → Get started → Sign-in method → Anonymous → Enable</b>. Dancers never log in; this just lets each phone own its wishlist.</li>
+            <li><b>Build → Firestore Database → Create database</b>, start in <b>production mode</b>, pick a location near you.</li>
+            <li>In Firestore, open the <b>Rules</b> tab, replace everything with the rules below, and press <b>Publish</b>.
+              <pre class="rules" id="rulesText"></pre>
+              <button class="btn small" id="copyRules" type="button">Copy rules</button></li>
+            <li>Click the ⚙️ <b>Project settings → General → Your apps → Web (&lt;/&gt;)</b>, register an app (no hosting), then copy <code>projectId</code> and <code>apiKey</code> from the config into the two boxes above.</li>
+            <li>Press <b>Test connection</b>.</li>
+          </ol>
+          <p class="muted small">The Web API key is meant to be public; the rules are what protect the wishlists.</p>
+        </details>
+      </section>
+
       <p class="foot"><a href="../">← Dancers page</a> · <button class="btn link small" id="disconnect" type="button">Disconnect this device</button></p>
     </div>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="../app.js"></script>
+  <script src="../wishlist.js"></script>
   <script>
   (function () {
     const S = Santa, $ = S.$, gh = S.gh;
@@ -236,6 +265,10 @@
       if (d.drawn) $("#drawnMsg").textContent = `✓ Drawn ${new Date(d.drawn.at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}. ${people.length} names, each drawn exactly once. The dancers can draw now.`;
 
       for (const id of ["title", "budget", "date", "note"]) if (document.activeElement !== $("#" + id)) $("#" + id).value = d[id] || "";
+      const wl = d.wishlist || {};
+      if (document.activeElement !== $("#fbProject")) $("#fbProject").value = wl.projectId || "";
+      if (document.activeElement !== $("#fbKey")) $("#fbKey").value = wl.apiKey || "";
+      if (!S.wish.ok(wl) && !$("#fbStatus").textContent) $("#fbHelp").open = true;
       $("#noPairs").checked = !!d.noPairs;
     }
 
@@ -272,9 +305,28 @@
         d.date = $("#date").value;
         d.note = $("#note").value.trim();
         d.noPairs = $("#noPairs").checked;
+        const projectId = $("#fbProject").value.trim(), apiKey = $("#fbKey").value.trim();
+        d.wishlist = projectId && apiKey ? { projectId, apiKey } : null;
       }, "Update details"), 900);
     }
     for (const id of ["title", "budget", "date", "note"]) $("#" + id).addEventListener("input", saveDetails);
+    for (const id of ["fbProject", "fbKey"]) $("#" + id).addEventListener("input", () => { $("#fbStatus").textContent = ""; saveDetails(); });
+
+    $("#rulesText").textContent = S.wish.RULES;
+    $("#copyRules").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(S.wish.RULES); e.target.textContent = "Copied ✓"; }
+      catch (_) { e.target.textContent = "Copy failed"; }
+      setTimeout(() => (e.target.textContent = "Copy rules"), 1600);
+    });
+    $("#fbTest").addEventListener("click", async () => {
+      const st = $("#fbStatus"), cfg = { projectId: $("#fbProject").value.trim(), apiKey: $("#fbKey").value.trim() };
+      st.style.color = ""; st.textContent = "Testing…";
+      try {
+        await S.wish.test(cfg);
+        st.style.color = "var(--ok)"; st.textContent = "✓ Connected. Wishlists are on for the dancers.";
+        $("#fbHelp").open = false;
+      } catch (e) { st.style.color = "var(--danger)"; st.textContent = e.message; $("#fbHelp").open = true; }
+    });
     $("#noPairs").addEventListener("change", saveDetails);
 
     // ---- invite
